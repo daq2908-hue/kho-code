@@ -1,0 +1,11 @@
+@model List<Drink>
+@{ ViewBag.Title="Món đã lưu"; }
+<section class="wrap menu section" id="saved">
+ <div class="menu-title"><h1>Món đã lưu</h1><a class="under arrow" href="@Url.Action("Menu")">Thực đơn</a></div>
+ <p>Lưu riêng trên trình duyệt này. Bỏ lưu vẫn giữ món trong giỏ.</p>
+ <noscript>Hãy bật JavaScript để dùng danh sách yêu thích.</noscript>
+ <div class="empty" hidden><img src="/Content/bat-vi.svg" alt=""/><h2>Bạn chưa lưu món nào</h2><p>Chạm trái tim trên món bạn muốn thử nhé.</p><a class="btn" href="@Url.Action("Menu")">Chọn món</a></div>
+ <div class="grid" hidden>
+ @foreach(var drink in Model){ @Html.Partial("_Drink",drink) }
+ </div>
+</section>

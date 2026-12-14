@@ -1,0 +1,24 @@
+@model MenuPage
+@{ ViewBag.Title="Thực đơn"; }
+<section class="wrap menu section">
+<div class="menu-title"><h1>Thực đơn</h1><a class="under arrow" href="@Url.Action("Index","Cart")">Xem giỏ hàng</a></div>
+<div class="tools">
+  <div class="filters" aria-label="Nhóm món">
+    <a aria-current="@(!Model.TasteId.HasValue ? "true" : "false")" class="@(Model.TasteId.HasValue?"":"chosen")" href="@Url.Action("Menu",new {q=Model.Query})">Tất cả</a>
+    @foreach(var t in Model.Tastes){<a aria-current="@(Model.TasteId==t.Id ? "true" : "false")" class="@(Model.TasteId==t.Id?"chosen":"")" href="@Url.Action("Menu",new {taste=t.Id,q=Model.Query})">@t.Name</a>}
+  </div>
+  <form role="search" method="get" action="@Url.Action("Menu")">
+    @if(Model.TasteId.HasValue){<input type="hidden" name="taste" value="@Model.TasteId" />}
+    <input type="search" name="q" maxlength="100" value="@Model.Query" placeholder="Tìm tên món" aria-label="Tìm theo tên món" />
+    <button aria-label="Tìm kiếm"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+  </form>
+</div>
+<div class="result" role="status">@Model.Drinks.Count món
+@if(Model.TasteId.HasValue || !string.IsNullOrEmpty(Model.Query)){<a class="under" href="@Url.Action("Menu")">Xóa lọc</a>}</div>
+@if(Model.Drinks.Count==0){<div class="empty"><h2>Chưa tìm thấy món phù hợp</h2><p>Thử tìm theo tên ngắn hơn hoặc xem lại cả ba nhóm vị.</p><a class="btn" href="@Url.Action("Menu")">Xem tất cả</a></div>}
+<div class="grid">
+@foreach(var drink in Model.Drinks){
+@Html.Partial("_Drink",drink)
+}
+</div>
+</section>

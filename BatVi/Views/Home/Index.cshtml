@@ -1,0 +1,25 @@
+@{ViewBag.Title="Trang chủ";}
+<section class="hero">
+  <div class="wrap"><div class="intro">
+    <p class="label">Tiệm trà sữa Bật Vị</p>
+    <h1>BẬT VỊ<br />TRÀ SỮA</h1>
+    <p>Trà sữa Thái đậm đà, trân châu dai mềm, thêm cả những vị trái cây đầy màu sắc. Hôm nay bạn thuộc đội nào?</p>
+    <a class="btn arrow" href="@Url.Action("About")">Về Bật Vị</a>
+  </div></div>
+  <img src="/Content/images/bia.jpg" alt="Ly trà sữa cam hổ phách với trân châu đen dưới nắng" fetchpriority="high"/>
+</section>
+<section class="band"><div class="wrap split">
+  <h2>Có những vị chỉ cần thử một lần là nhớ.</h2>
+  <div><p>Có người chọn ly trà sữa vì thích nhai trân châu. Có người mê lớp kem mặn phía trên. Bấm trái tim bên món bạn thích, lần sau ghé lại sẽ khỏi phải tìm.</p>
+  <a class="under arrow" href="@Url.Action("Saved")">Món đã lưu</a></div>
+</div></section>
+<section class="wrap section">
+  <h2>Hôm nay uống gì?</h2>
+  <div class="groups">
+  @{string[] names={"Trân châu","Sữa trái cây","Kem & trà"};int[] photos={1,10,13};}
+  @for(int i=0;i<3;i++){
+    <a href="@Url.Action("Menu",new{taste=i+1})"><img loading="lazy" src="/Content/images/vi-@(photos[i]).jpg" alt=""/><h3 class="arrow">@names[i]</h3></a>
+  }
+  </div>
+</section>
+<section class="wrap split help"><h2>Hỏi đáp</h2><div>@Html.Partial("_Questions")<a class="under arrow" href="@Url.Action("Faq")">Xem tất cả</a></div></section>
